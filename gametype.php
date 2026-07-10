@@ -124,7 +124,7 @@ foreach($result as $type){
 </div>
 
 <div class="text-center mt-4">
-    <a href="page2.php" class="btn btn-purple px-4">
+    <a href="index.php" class="btn btn-purple px-4">
         Page 1
     </a>
 </div>
