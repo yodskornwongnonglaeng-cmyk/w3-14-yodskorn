@@ -129,7 +129,18 @@ foreach($result as $type){
     </a>
 </div>
 
+<div class="text-center mt-4">
+    <a href="add_game.php" class="btn btn-purple px-4">
+        Page 3
+    </a>
 </div>
+
+<div class="text-center mt-4">
+    <a href="manage_game.php" class="btn btn-purple px-4">
+        Page 4
+    </a>
+</div>
+
 
 </div>
 

@@ -138,7 +138,7 @@ foreach($result as $game){
 
 ?>
 
-</tbody>
+</body>
 
 </table>
 
@@ -147,6 +147,18 @@ foreach($result as $game){
 <div class="text-center mt-4">
     <a href="gametype.php" class="btn btn-purple px-4">
         Page 2
+    </a>
+</div>
+
+<div class="text-center mt-4">
+    <a href="add_game.php" class="btn btn-purple px-4">
+        Page 3
+    </a>
+</div>
+
+<div class="text-center mt-4">
+    <a href="manage_game.php" class="btn btn-purple px-4">
+        Page 4
     </a>
 </div>
 
