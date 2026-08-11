@@ -1,151 +1,341 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
 
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body{
-            background: #f5f0ff;
-        }
+<title>รายการเกม</title>
 
-        .card-header{
-            background: linear-gradient(90deg,#6f42c1,#9b59b6);
-        }
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        .table thead{
-            background: #6f42c1;
-            color: white;
-        }
+<style>
 
-        .btn-purple{
-            background: #6f42c1;
-            color: white;
-        }
+body{
+    background:#f5f0ff;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
 
-        .btn-purple:hover{
-            background: #5b36a5;
-            color: white;
-        }
-    </style>
+/* Navbar */
+.navbar-game{
+    width:100%;
+    background:linear-gradient(90deg,#6f42c1,#9b59b6);
+    padding:15px 30px;
+}
+
+.navbar-game .navbar-brand{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.navbar-game .btn{
+    border-radius:20px;
+    margin-left:5px;
+}
+
+/* Card */
+.card{
+    border:none;
+    border-radius:20px;
+}
+
+.card-header{
+    background:#6f42c1;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    text-align:center;
+    border-radius:20px 20px 0 0 !important;
+}
+
+/* Table */
+.table img{
+    width:180px;
+    border-radius:10px;
+}
+
+.table thead{
+    background:#6f42c1;
+    color:white;
+}
+
+.table tbody tr:hover{
+    background:#f4edff;
+}
+
+/* Buttons */
+.btn-purple{
+    background:#6f42c1;
+    color:white;
+    border:none;
+}
+
+.btn-purple:hover{
+    background:#5a32a3;
+    color:white;
+}
+
+.action-btn{
+    text-decoration:none;
+    padding:8px 15px;
+    border-radius:8px;
+    color:white;
+    margin:2px;
+    display:inline-block;
+}
+
+.edit-btn{
+    background:#7b2cbf;
+}
+
+.edit-btn:hover{
+    background:#5a189a;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.delete-btn:hover{
+    background:#bb2d3b;
+}
+
+/* Footer */
+footer{
+    width:100%;
+    margin-top:auto;
+    background:linear-gradient(90deg,#6f42c1,#9b59b6);
+    color:white;
+    padding:30px 20px;
+    text-align:center;
+}
+
+footer h5{
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+footer p{
+    margin:0;
+}
+
+</style>
 
 </head>
+
+
 <body>
 
-<div class="container mt-5">
 
-<div class="card shadow-lg">
+<!-- ================= NAVBAR ================= -->
 
-<div class="card-header text-center text-white">
-    <h2>🎮 ประเภทเกม</h2>
-</div>
+<nav class="navbar-game">
 
-<div class="card-body">
+    <div class="d-flex justify-content-between align-items-center">
+
+        <!-- ชื่อเว็บไซต์ -->
+        <a class="navbar-brand" href="index.php">
+            🎮 Game Store
+        </a>
+
+        <!-- เมนูสำหรับคอม -->
+        <div>
+
+            <a href="index.php"
+               class="btn btn-light fw-bold"
+               style="color:#6f42c1;">
+                🏠 รายชื่อเกม
+            </a>
+
+            <a href="gametype.php"
+               class="btn btn-outline-light">
+                🎮 ประเภทเกม
+            </a>
+
+            <a href="add_game.php"
+               class="btn btn-outline-light">
+                ➕ เพิ่มเกม
+            </a>
+
+            <a href="manage_game.php"
+               class="btn btn-light fw-bold"
+               style="color:#6f42c1;">
+                ⚙️ จัดการเกม
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= CONTENT ================= -->
+
+<div class="container py-5">
 
 <?php
 
-// Report all PHP errors
 error_reporting(E_ALL);
-
-// Force errors to be displayed on the s
+ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 
 include 'action/connect.php';
 
+$sql = "SELECT * FROM games";
 
-// $con = false
-// !$con = ture
-
-
-//
-if(!$con){
-
-     echo "<div class='alert alert-danger'>Can not Connect DB.</div>";
-
-}else{
-
-    // echo 'Connect Success.';
-
-}
-
-// เลือก ทั้งหมด จาก ตารางเกม
-$sql = "select * from game_types";
-
-$result = mysqli_query($con,$sql);
-
-// ทดสอบ
-// var_dump($result);
+$result = mysqli_query($con, $sql);
 
 ?>
 
-<div class="table-responsive">
 
-<table class="table table-bordered table-hover text-center align-middle">
+<div class="card shadow-lg">
 
-<thead>
+    <div class="card-header">
+        🎮 รายการข้อมูลเกม
+    </div>
 
-<tr>
-     <th>รหัสเกม</th>
-     <th>ประเภท</th>
-</tr>
 
-</thead>
+    <div class="card-body">
 
-<tbody>
+        <div class="table-responsive">
 
-<?php
+            <table class="table table-bordered table-hover align-middle text-center">
 
-foreach($result as $type){
+                <thead>
 
-?>
+                    <tr>
 
-<tr>
+                        <th>รหัสเกม</th>
+                        <th>ชื่อเกม</th>
+                        <th>ราคา</th>
+                        <th>ภาพปก</th>
+                        <th>ประเภท</th>
+                        <th>จัดการ</th>
 
-<td><?= $type["type_id"] ?></td>
+                    </tr>
 
-<td><?= $type["type_name"] ?></td>
+                </thead>
 
-</tr>
 
-<?php
+                <tbody>
 
-}
+                <?php
 
-?>
+                foreach($result as $game){
 
-</tbody>
+                ?>
 
-</table>
+                <tr>
+
+                    <td>
+                        <?= $game["game_id"] ?>
+                    </td>
+
+                    <td>
+                        <?= $game["game_name"] ?>
+                    </td>
+
+                    <td>
+                        <?= number_format($game["game_price"],2) ?> บาท
+                    </td>
+
+                    <td>
+
+                        <img
+                            src="<?= $game["game_cover"] ?>"
+                            class="img-fluid shadow">
+
+                    </td>
+
+                    <td>
+                        <?= $game["type_id"] ?>
+                    </td>
+
+                    <td>
+
+                        <!-- แก้ไข -->
+
+                        <a
+                            href="edit_game.php?id=<?= $game['game_id']?>"
+                            class="action-btn edit-btn">
+                            แก้ไข
+                        </a>
+
+
+                        <!-- ลบ -->
+
+                        <a
+                            href="action/delete_game.php?id=<?= $game['game_id']?>"
+                            class="action-btn delete-btn">
+                            ลบ
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <?php
+
+                }
+
+                ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="text-center mt-4">
+
+            <a href="index.php" class="btn btn-purple px-4 me-2">
+                Page 1
+            </a>
+
+            <a href="gametype.php" class="btn btn-purple px-4 me-2">
+                Page 2
+            </a>
+
+            <a href="add_game.php" class="btn btn-purple px-4">
+                Page 3
+            </a>
+
+        </div>
+
+
+    </div>
 
 </div>
 
-<div class="text-center mt-4">
-    <a href="index.php" class="btn btn-purple px-4">
-        Page 1
-    </a>
-</div>
-
-<div class="text-center mt-4">
-    <a href="add_game.php" class="btn btn-purple px-4">
-        Page 3
-    </a>
-</div>
-
-<div class="text-center mt-4">
-    <a href="manage_game.php" class="btn btn-purple px-4">
-        Page 4
-    </a>
 </div>
 
 
-</div>
+<!-- ================= FOOTER ================= -->
 
-</div>
+<footer>
+
+    <h5>🎮 Game Store</h5>
+
+    <p>
+        ระบบจัดการข้อมูลเกม
+    </p>
+
+    <p>
+        © 2026 All Rights Reserved
+    </p>
+
+</footer>
+
 
 </body>
-</html>
 
+</html>
+```
